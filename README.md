@@ -44,36 +44,7 @@ The source code, strategies and data are private and not published here.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    OP([Operator]) --> UI[Web UI]
-    UI --> CO[(Coordinator<br/>SQLite state)]
-
-    subgraph AIL [AI layer]
-        PL[Auto planner<br/>request → job plan]
-        CW[Coding workflow<br/>code · test · review]
-        PR[Codex · Claude Code<br/>Antigravity CLIs]
-    end
-
-    subgraph EXL [Execution layer]
-        Q[MT5 job queue<br/>one at a time]
-        RU[Runner +<br/>supervisor]
-    end
-
-    subgraph MTL [MetaTrader 5]
-        TS[Strategy tester<br/>backtest · optimisation]
-        CS[Custom symbols<br/>imported ticks]
-    end
-
-    CO --> PL
-    CO --> CW
-    PL -.-> PR
-    CW -.-> PR
-    CW --> GIT[(Git<br/>checkpoints)]
-    PL --> Q --> RU --> TS
-    MD[Market data manager<br/>import + verify] --> CS --> TS
-    TS --> EV[Evidence & reports<br/>SHA-256 · read-back]
-```
+![AI Factory architecture](docs/images/architecture.svg)
 
 Design principles:
 

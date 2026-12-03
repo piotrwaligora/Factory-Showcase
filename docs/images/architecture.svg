@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <!-- groups -->
+  <rect x="600" y="16" width="344" height="232" rx="10" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="616" y="38" font-weight="600" fill="#5b21b6">AI layer</text>
+  <rect x="16" y="300" width="428" height="124" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="32" y="322" font-weight="600" fill="#1e40af">Execution layer</text>
+  <rect x="476" y="300" width="290" height="232" rx="10" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="492" y="322" font-weight="600" fill="#166534">MetaTrader 5</text>
+
+  <!-- boxes -->
+  <g fill="#ffffff" stroke="#64748b" stroke-width="1.2">
+    <rect x="20" y="44" width="110" height="52" rx="26"/>
+    <rect x="170" y="44" width="140" height="52" rx="6"/>
+    <rect x="360" y="44" width="190" height="52" rx="6"/>
+    <rect x="620" y="56" width="146" height="58" rx="6"/>
+    <rect x="782" y="56" width="146" height="58" rx="6"/>
+    <rect x="620" y="150" width="308" height="52" rx="6"/>
+    <rect x="36" y="340" width="176" height="62" rx="6"/>
+    <rect x="252" y="340" width="176" height="62" rx="6"/>
+    <rect x="496" y="340" width="250" height="62" rx="6"/>
+    <rect x="496" y="452" width="250" height="62" rx="6"/>
+    <rect x="36" y="452" width="250" height="62" rx="6"/>
+    <rect x="796" y="340" width="148" height="80" rx="6"/>
+  </g>
+
+  <!-- labels -->
+  <g text-anchor="middle" fill="#0f172a">
+    <text x="75" y="75" font-weight="600">Operator</text>
+    <text x="240" y="66" font-weight="600">Web UI</text>
+    <text x="240" y="84" fill="#475569" font-size="12">http.server, live pages</text>
+    <text x="455" y="66" font-weight="600">Coordinator</text>
+    <text x="455" y="84" fill="#475569" font-size="12">SQLite: tasks, stages, attempts</text>
+    <text x="693" y="80" font-weight="600">Auto planner</text>
+    <text x="693" y="98" fill="#475569" font-size="12">request → MT5 job plan</text>
+    <text x="855" y="80" font-weight="600">Coding workflow</text>
+    <text x="855" y="98" fill="#475569" font-size="12">code · test · review</text>
+    <text x="774" y="172" font-weight="600">Codex CLI · Claude Code CLI · Antigravity CLI</text>
+    <text x="774" y="190" fill="#475569" font-size="12">model routing, usage limits, handoff, Git checkpoints</text>
+    <text x="124" y="366" font-weight="600">MT5 job queue</text>
+    <text x="124" y="384" fill="#475569" font-size="12">one job at a time, cancel</text>
+    <text x="340" y="366" font-weight="600">Runner + supervisor</text>
+    <text x="340" y="384" fill="#475569" font-size="12">Job Objects, inactivity check</text>
+    <text x="621" y="366" font-weight="600">Strategy tester</text>
+    <text x="621" y="384" fill="#475569" font-size="12">EA compile · backtest · optimisation</text>
+    <text x="621" y="478" font-weight="600">Custom symbols</text>
+    <text x="621" y="496" fill="#475569" font-size="12">imported, verified tick history</text>
+    <text x="161" y="478" font-weight="600">Market data manager</text>
+    <text x="161" y="496" fill="#475569" font-size="12">Dukascopy CSV import + SHA-256 read-back</text>
+    <text x="870" y="364" font-weight="600">Evidence &amp; reports</text>
+    <text x="870" y="382" fill="#475569" font-size="12">SHA-256 hashes</text>
+    <text x="870" y="398" fill="#475569" font-size="12">settings read back</text>
+    <text x="870" y="414" fill="#475569" font-size="12">HTML / Markdown</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)">
+    <path d="M130,70 H168"/>
+    <path d="M310,70 H358"/>
+    <path d="M550,70 H618"/>
+    <path d="M550,70 H585 V22 H855 V54"/>
+    <path d="M693,114 V148"/>
+    <path d="M855,114 V148"/>
+    <path d="M620,85 H580 V284 H180 V338"/>
+    <path d="M212,371 H250"/>
+    <path d="M428,371 H494"/>
+    <path d="M286,483 H494"/>
+    <path d="M621,452 V404"/>
+    <path d="M746,371 H794"/>
+    <path d="M870,340 V262 H240 V98" stroke-dasharray="5 4"/>
+  </g>
+  <text x="350" y="256" fill="#475569" font-size="12">reports and job status shown in the UI</text>
+  <text x="300" y="279" fill="#475569" font-size="12">MT5 jobs</text>
+</svg>
