@@ -45,24 +45,34 @@ The source code, strategies and data are private and not published here.
 ## Architecture
 
 ```mermaid
-flowchart TB
-    UI["Web UI<br/>(Python http.server)<br/>submit · dashboard · task page<br/>MT5 jobs · reports · market data · disk"]
-    CO["Coordinator<br/>durable state in SQLite<br/>tasks · stages · checkpoints · attempts"]
-    AI["AI provider adapters<br/>Codex CLI · Claude Code CLI · Antigravity CLI<br/>model routing · usage limits · handoff"]
-    OR["Orchestrator (Auto task)<br/>natural-language request → plan<br/>readiness → backtest / sweep → report"]
-    RQ["Exclusive resource queue<br/>one MT5 job at a time<br/>own runner processes (Job Objects)"]
-    MD["Market data manager<br/>Dukascopy CSV → MT5 custom symbols<br/>import · verify · readiness"]
-    MT["MetaTrader 5 terminal<br/>EA compile · backtest · native optimisation"]
-    EV["Evidence & reports<br/>SHA-256 of report/log/ini · effective settings read back<br/>MT5 Research Summary · optimisation report"]
+flowchart LR
+    OP([Operator]) --> UI[Web UI]
+    UI --> CO[(Coordinator<br/>SQLite state)]
 
-    UI --> CO
-    CO --> AI
-    CO --> OR
-    OR --> RQ
-    MD --> MT
-    RQ --> MT
-    MT --> EV
-    EV --> UI
+    subgraph AIL [AI layer]
+        PL[Auto planner<br/>request → job plan]
+        CW[Coding workflow<br/>code · test · review]
+        PR[Codex · Claude Code<br/>Antigravity CLIs]
+    end
+
+    subgraph EXL [Execution layer]
+        Q[MT5 job queue<br/>one at a time]
+        RU[Runner +<br/>supervisor]
+    end
+
+    subgraph MTL [MetaTrader 5]
+        TS[Strategy tester<br/>backtest · optimisation]
+        CS[Custom symbols<br/>imported ticks]
+    end
+
+    CO --> PL
+    CO --> CW
+    PL -.-> PR
+    CW -.-> PR
+    CW --> GIT[(Git<br/>checkpoints)]
+    PL --> Q --> RU --> TS
+    MD[Market data manager<br/>import + verify] --> CS --> TS
+    TS --> EV[Evidence & reports<br/>SHA-256 · read-back]
 ```
 
 Design principles:
